@@ -163,7 +163,7 @@ Setiap ringkasan chapter berisi:
 - **Kutipan emas** — 1–2 kutipan paling tajam dari subtitle (asli +
   terjemahan).
 - **Kenapa layak dipelajari** — 1–2 kalimat: apa yang bisa Ade ambil untuk
-  video Melek Ilmu (pola, teknik, sudut pandang).
+  video edukasi (pola, teknik, sudut pandang).
 - **Kata kunci** — 3–5 kata dari Tahap 3.
 - **Versi per platform** (bila diminta): IG (singkat, hook di kalimat
   pertama), FB (sedikit lebih panjang), TikTok (sangat singkat, satu ide).
