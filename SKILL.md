@@ -1,21 +1,21 @@
 ---
 name: "YouTube Chapter Clipper — Claude, Muse AI, ChatGPT, Gemini & Antigravity"
-description: "Potong video YouTube jadi klip chapter bermakna untuk studi dan referensi Ade: unduh video + subtitle/transkrip, analisis chapter SEMANTIK via router gratis (peta segmen 2–5 menit + judul + ringkasan + kata kunci), potong frame-accurate, terjemah subtitle batch Inggris → Indonesia, SRT bilingual, bakar subtitle, dan ringkasan siap posting. Download hanya untuk studi/referensi pribadi — JANGAN re-upload atau pakai cuplikan di video Ade."
+description: "Potong video YouTube jadi klip chapter bermakna untuk studi dan referensi pribadi: unduh video + subtitle/transkrip, analisis chapter SEMANTIK via router gratis (peta segmen 2–5 menit + judul + ringkasan + kata kunci), potong frame-accurate, terjemah subtitle batch Inggris → Indonesia, SRT bilingual, bakar subtitle, dan ringkasan siap posting. Download hanya untuk studi/referensi pribadi — JANGAN re-upload atau pakai cuplikan di video sendiri."
 ---
 
 # YouTube Chapter Clipper — Claude, Muse AI, ChatGPT, Gemini & Antigravity
 
 Skill memotong video YouTube jadi klip-klip chapter bermakna, untuk **studi dan
-referensi Ade** (bedah video kreator lain, belajar pola, terjemah subtitle
+referensi pribadi** (bedah video kreator lain, belajar pola, terjemah subtitle
 referensi). Bukan untuk mengambil konten orang: hasil unduhan dipakai untuk
 dipelajari polanya, **JANGAN di-re-upload dan JANGAN dipakai cuplikannya di
-video Ade** (lihat §7).
+video sendiri** (lihat §7).
 
 Versi: **v1** (5 Des 2026).
 
 Diadaptasi dari `op7418/Youtube-clipper-skill` (lisensi MIT, penulis asli
 op7418, https://github.com/op7418/Youtube-clipper-skill) — diambil ilmunya,
-ditulis ulang untuk kebutuhan Ade: bahasa Indonesia, router gratis (bukan API
+ditulis ulang untuk kebutuhan pengguna: bahasa Indonesia, router gratis (bukan API
 berbayar), faster-whisper untuk transkrip, ringkasan untuk IG/FB/TikTok.
 Skrip Python asli TIDAK disalin; perintah di skill ini memakai alat yang
 sudah ada di komputer ini.
@@ -59,12 +59,12 @@ Sebelum kerja berat, cek dan laporkan hasilnya:
 - **Nama file = video ID saja** (`<id>.mp4`, `<id>.en.vtt`) — BUKAN judul.
   Judul YouTube bisa berisi `'`, `:`, `：` dan karakter aneh lain yang
   merusak path.
-- Tampilkan ke Ade: judul, durasi, ukuran file, path download.
+- Tampilkan ke pengguna: judul, durasi, ukuran file, path download.
 
 ### Tahap 3 — Analisis chapter SEMANTIK (inti skill ini)
 
 Ini langkah yang membedakan skill ini dari potong biasa — dan langkah peta
-yang selama ini hilang di alur bedah video Ade (langsung adegan per adegan
+yang selama ini hilang di alur bedah video pengguna (langsung adegan per adegan
 tanpa peta segmen).
 
 - AI (router gratis, maks 1–2 panggilan) membaca **SELURUH** transkrip/
@@ -75,13 +75,13 @@ tanpa peta segmen).
 - Prinsip chapter: cakupan penuh tanpa celah, tiap chapter satu topik yang
   utuh, potong di titik pergantian tema — **jangan potong mekanis per waktu**
   (bukan [0:00–5:00], [5:00–10:00]).
-- Tampilkan daftar chapter bernomor ke Ade + konfirmasi "semua konten
+- Tampilkan daftar chapter bernomor ke pengguna + konfirmasi "semua konten
   tercakup, tanpa celah". Chapter ini adalah PETA — bedah adegan per adegan
   (aturan BEDAH VIDEO) dilakukan sesudahnya, per segmen.
 
-### Tahap 4 — Pilih chapter (Ade yang memilih)
+### Tahap 4 — Pilih chapter (pengguna yang memilih)
 
-- Ade memilih chapter (boleh multi) + opsi: buat subtitle bilingual?
+- Pengguna memilih chapter (boleh multi) + opsi: buat subtitle bilingual?
   bakar subtitle ke video (hardsub)? buat ringkasan?
 - Baru setelah itu proses berat dijalankan. Jangan proses semua chapter
   tanpa dipilih — hemat waktu dan kuota.
@@ -121,7 +121,7 @@ Tampilkan progres per langkah (nomor langkah + persen + jumlah).
 - Struktur: `./youtube-clips/<timestamp>/<JudulChapter>/` berisi
   `clip.mp4`, `with_subtitles.mp4`, `bilingual.srt`, `summary.md`.
 - Tampilkan path + daftar file + ukuran + perintah preview; tanya apakah
-  Ade mau lanjut ke chapter lain (kembali ke Tahap 4) atau selesai.
+  pengguna mau lanjut ke chapter lain (kembali ke Tahap 4) atau selesai.
 - Output di direktori kerja saat ini, bukan `~/Videos/`.
 
 ## 3. Teknik kunci (jangan dilanggar)
@@ -162,7 +162,7 @@ Setiap ringkasan chapter berisi:
 - **Pandangan inti** — 1–2 kalimat: apa ide terpenting chapter ini.
 - **Kutipan emas** — 1–2 kutipan paling tajam dari subtitle (asli +
   terjemahan).
-- **Kenapa layak dipelajari** — 1–2 kalimat: apa yang bisa Ade ambil untuk
+- **Kenapa layak dipelajari** — 1–2 kalimat: apa yang bisa diambil untuk
   video edukasi (pola, teknik, sudut pandang).
 - **Kata kunci** — 3–5 kata dari Tahap 3.
 - **Versi per platform** (bila diminta): IG (singkat, hook di kalimat
@@ -170,15 +170,15 @@ Setiap ringkasan chapter berisi:
 
 ## 6. Hak cipta & penggunaan wajar — WAJIB
 
-- Download video orang lain **hanya untuk studi/referensi pribadi Ade**:
+- Download video orang lain **hanya untuk studi/referensi pribadi**:
   dibedah polanya (bedah video), dipelajari tekniknya, diterjemah
   subtitlenya untuk belajar.
 - **JANGAN re-upload video orang lain** ke akun mana pun.
-- **JANGAN pakai cuplikan video orang lain di video Ade** tanpa izin.
+- **JANGAN pakai cuplikan video orang lain di video sendiri** tanpa izin.
 - Hormati hak cipta dan ToS YouTube. yt-dlp kadang diblokir atau butuh
   cookies untuk video privat/berumur; download bisa lambat (solusi:
   proxy, rate-limit) — jangan memaksa dengan cara yang melanggar ToS.
-- Bila Ade meminta memakai cuplikan orang lain di videonya, ingatkan
+- Bila pengguna meminta memakai cuplikan orang lain di videonya, ingatkan
   aturan ini dulu.
 
 ## 7. Asal-usul & kredit
@@ -189,7 +189,7 @@ Yang diambil: alur 6 tahap, analisis chapter semantik, terjemah batch 20
 baris, format SRT bilingual, trik direktori sementara, penamaan file
 pakai video ID, cek libass di awal, template ringkasan.
 
-Yang diubah untuk kebutuhan Ade: bahasa Indonesia (bukan Mandarin/Inggris);
+Yang diubah untuk kebutuhan pengguna: bahasa Indonesia (bukan Mandarin/Inggris);
 terjemah Inggris → Indonesia via **router gratis** (bukan API berbayar);
 transkrip video tanpa subtitle memakai **faster-whisper** (sudah ada di
 komputer ini); ringkasan untuk **IG/FB/TikTok** (bukan Xiaohongshu/
